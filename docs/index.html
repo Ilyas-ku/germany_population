@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wabenatlas</title>
+<meta name="description" content="Germany by hexagon and municipality, from the 2022 census (Zensus 2022).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%232f5fd0'/%3E%3Cpath d='M16 9l6 3.5v7L16 23l-6-3.5v-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="panel">
+  <header class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#2f5fd0"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#fff"/></svg>
+    <div class="brand-text">
+      <h1 id="t-title">Wabenatlas</h1>
+      <p id="t-tagline"></p>
+    </div>
+    <div class="brand-btns">
+      <button id="btn-about" class="pill"></button>
+      <button id="btn-lang" class="pill"></button>
+    </div>
+  </header>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="search" type="search" autocomplete="off" spellcheck="false">
+    <ul id="search-results" hidden></ul>
+  </div>
+  <div id="info" class="scroll"></div>
+</aside>
+
+<div id="lens-wrap">
+  <select id="lens" aria-label="Indicator"></select>
+</div>
+
+<div id="levels" role="group"></div>
+
+<div id="legend"></div>
+<div id="tooltip" hidden></div>
+<div id="loading">Loading…</div>
+
+<div id="about" hidden>
+  <div class="about-card">
+    <button id="about-close" class="x" aria-label="Close">×</button>
+    <div id="about-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
