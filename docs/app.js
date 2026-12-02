@@ -1,13 +1,15 @@
-/* Wabenatlas – Zensus 2022 hexagon map */
+/* German atlas – Zensus 2022 map */
 (() => {
   "use strict";
   const IND = window.INDICATORS, GROUPS = window.GROUPS, STR = window.STR;
   const IND_BY = Object.fromEntries(IND.map((d) => [d.k, d]));
   const LEVELS = ["hex", "gem", "krs", "lan"];
   const AUTO_SWITCH_ZOOM = 8;
-  const SEQ = ["#eef3fc", "#d3e0f7", "#aec5ef", "#84a5e3", "#5c85d6", "#3d67c3", "#2b4ea6", "#1d3a84", "#132a63"];
-  const DIV = ["#b5481f", "#dd7b45", "#f2b48a", "#fae3d2", "#f4f4f4", "#d7e3f6", "#9dbbeb", "#5f8ad7", "#2d58b5"];
-  const NODATA = "#e6e6e9";
+  // magma-like sequential ramp; diverging rose (decline) – grey – teal (growth)
+  const SEQ = ["#2a1450", "#4b1a78", "#722483", "#9a2f7f", "#c23e70", "#e3595c", "#f6834c", "#fcb25a", "#fbe38f"];
+  const DIV = ["#c2304f", "#d9616f", "#e4919a", "#d6bfc3", "#8b9099", "#b5d6d1", "#7fc0b6", "#43a196", "#1f7a70"];
+  const NODATA = "#262a33";
+  const FILL_OPACITY = 0.92;
 
   // ------------------------------------------------------------ state
   const hp = new URLSearchParams(location.hash.slice(1));
@@ -174,10 +176,10 @@
   }
 
   function opacityExpr(lvl) {
-    const base = 0.86;
+    const base = FILL_OPACITY;
     if (!state.hoverBin || state.hoverBin.lvl !== lvl) return base;
     const k = state.lens, [a, b] = state.hoverBin.range;
-    return ["case", ["all", ["==", ["typeof", ["get", k]], "number"], [">=", ["get", k], a], ["<", ["get", k], b]], 0.97, 0.12];
+    return ["case", ["all", ["==", ["typeof", ["get", k]], "number"], [">=", ["get", k], a], ["<", ["get", k], b]], 1, 0.1];
   }
 
   function setSelFilters() {
@@ -193,40 +195,46 @@
     try {
       const ctl = new AbortController();
       const to = setTimeout(() => ctl.abort(), 6000);
-      const r = await fetch("https://tiles.openfreemap.org/styles/positron", { signal: ctl.signal });
+      const r = await fetch("https://tiles.openfreemap.org/styles/dark", { signal: ctl.signal });
       clearTimeout(to);
       if (!r.ok) throw new Error("style");
       const s = await r.json();
-      s.layers = s.layers.filter((l) => l.id !== "label_state");
+      s.layers = s.layers.filter((l) => l.id !== "place_state");
       for (const l of s.layers) {
-        if (l.id.startsWith("label_country")) l.filter = ["all", l.filter || true, ["!=", ["get", "iso_a2"], "DE"]];
+        if (l.id.startsWith("place_country")) l.filter = ["all", l.filter || true, ["!=", ["get", "iso_a2"], "DE"]];
+        if (l.type === "symbol" && l.id.startsWith("place_")) {
+          l.paint = Object.assign({}, l.paint, { "text-color": "#f4f2ee", "text-halo-color": "rgba(15,17,21,0.9)", "text-halo-width": 1.4 });
+        }
       }
       return s;
     } catch (e) {
-      return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#f2f2ef" } }] };
+      return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0f1115" } }] };
     }
   }
 
   function addDataLayers() {
     const style = map.getStyle();
-    const firstSymbol = (style.layers.find((l) => l.type === "symbol") || {}).id;
+    // insert data above every base-map fill/line layer, below the labels that follow them
+    let last = -1;
+    style.layers.forEach((l, j) => { if (l.type !== "symbol") last = j; });
+    const firstSymbol = (style.layers[last + 1] || {}).id;
     const empty = { type: "FeatureCollection", features: [] };
     for (const lvl of ["lan", "krs", "gem", "hex"]) {
       map.addSource(lvl, { type: "geojson", data: geo[lvl] || empty, promoteId: "id", tolerance: 0.3 });
     }
     for (const lvl of ["lan", "krs", "gem", "hex"]) {
-      map.addLayer({ id: `${lvl}-fill`, type: "fill", source: lvl, paint: { "fill-color": NODATA, "fill-opacity": 0.86 } }, firstSymbol);
+      map.addLayer({ id: `${lvl}-fill`, type: "fill", source: lvl, paint: { "fill-color": NODATA, "fill-opacity": FILL_OPACITY } }, firstSymbol);
       map.addLayer({ id: `${lvl}-edge`, type: "line", source: lvl, paint: {
-        "line-color": "#ffffff", "line-opacity": lvl === "hex" ? 0.55 : 0.6,
-        "line-width": lvl === "hex" ? ["interpolate", ["linear"], ["zoom"], 5, 0.3, 9, 1.2] : ["interpolate", ["linear"], ["zoom"], 6, 0.2, 10, 0.9] } }, firstSymbol);
+        "line-color": "#0f1115", "line-opacity": 0.7,
+        "line-width": lvl === "hex" ? ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 1.6] : ["interpolate", ["linear"], ["zoom"], 6, 0.2, 10, 1] } }, firstSymbol);
     }
-    map.addLayer({ id: "krs-border", type: "line", source: "krs", paint: { "line-color": "#3b3f48", "line-opacity": 0.45, "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.4, 10, 1.1] } }, firstSymbol);
-    map.addLayer({ id: "lan-border", type: "line", source: "lan", paint: { "line-color": "#2b2f38", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 10, 1.8] } }, firstSymbol);
+    map.addLayer({ id: "krs-border", type: "line", source: "krs", paint: { "line-color": "#ece9e4", "line-opacity": 0.28, "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.4, 10, 1.1] } }, firstSymbol);
+    map.addLayer({ id: "lan-border", type: "line", source: "lan", paint: { "line-color": "#ece9e4", "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 10, 1.6], "line-dasharray": [3, 1.5] } }, firstSymbol);
     for (const lvl of ["lan", "krs", "gem", "hex"]) {
       map.addLayer({ id: `${lvl}-hover`, type: "line", source: lvl, filter: ["==", ["to-string", ["get", "id"]], "__none__"],
-        paint: { "line-color": "#111", "line-width": 1.4, "line-opacity": 0.8 } });
+        paint: { "line-color": "#ffffff", "line-width": 1.4, "line-opacity": 0.85 } });
       map.addLayer({ id: `${lvl}-sel`, type: "line", source: lvl, filter: ["==", ["to-string", ["get", "id"]], "__none__"],
-        paint: { "line-color": "#0b0d12", "line-width": 3 } });
+        paint: { "line-color": "#f2a93b", "line-width": 3 } });
     }
   }
 
@@ -255,17 +263,14 @@
       const i = idx(h.lvl, h.id);
       if (i === undefined) { tip.hidden = true; return; }
       const v = val(h.lvl, i, state.lens);
-      tip.innerHTML = `<b>${esc(nameOf(h.lvl, i) || "–")}</b>${esc(label(IND_BY[state.lens]))}: ${esc(fmt(state.lens, v))}`;
+      tip.innerHTML = `<b>${esc(nameOf(h.lvl, i) || "–")}</b><span>${esc(fmt(state.lens, v))}</span>`;
       tip.hidden = false;
       const x = e.originalEvent.clientX, y = e.originalEvent.clientY;
       tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + "px";
       tip.style.top = (y + 16) + "px";
     });
     map.on("mouseout", () => { setHover(null); tip.hidden = true; });
-    map.on("click", (e) => {
-      const h = featureAt(e.point);
-      select(h, false);
-    });
+    map.on("click", (e) => select(featureAt(e.point), false));
     let lastVis = visibleLevel();
     map.on("zoomend", () => {
       const v = visibleLevel();
@@ -282,6 +287,10 @@
     walk(geom.coordinates);
     return b;
   }
+  const mapPadding = () => innerWidth > 860
+    ? { left: 390, right: 410, top: 40, bottom: 40 }
+    : { left: 20, right: 20, top: 60, bottom: innerHeight * 0.46 };
+
   async function select(sel, fly) {
     state.sel = sel && idx(sel.lvl, sel.id) !== undefined ? sel : null;
     if (state.sel && fly) {
@@ -291,10 +300,7 @@
       if (lvl === "hex" && state.level !== "auto" && state.level !== "hex") setLevel("hex");
       const g = await loadGeo(lvl);
       const f = g.features.find((x) => String(x.properties.id) === state.sel.id);
-      if (f) {
-        const pad = innerWidth > 860 ? { left: 420, right: 60, top: 80, bottom: 60 } : { left: 30, right: 30, top: 120, bottom: innerHeight * 0.48 };
-        map.fitBounds(bboxOf(f.geometry), { padding: pad, maxZoom: lvl === "gem" ? 11 : lvl === "hex" ? 8.5 : 9, minZoom: lvl === "gem" ? AUTO_SWITCH_ZOOM + 0.2 : 0, duration: 900 });
-      }
+      if (f) map.fitBounds(bboxOf(f.geometry), { padding: mapPadding(), maxZoom: lvl === "gem" ? 11 : lvl === "hex" ? 8.5 : 9, minZoom: lvl === "gem" ? AUTO_SWITCH_ZOOM + 0.2 : 0, duration: 900 });
     }
     setSelFilters();
     renderInfo();
@@ -311,20 +317,38 @@
     if (s !== location.hash) history.replaceState(null, "", s);
   }
 
-  // ------------------------------------------------------------ UI: static
+  // ------------------------------------------------------------ UI: header
   function renderStatic() {
     document.documentElement.lang = state.lang;
     $("#t-tagline").textContent = T().tagline;
     $("#btn-about").textContent = T().about;
-    $("#btn-lang").textContent = T().other;
     $("#search").placeholder = T().search;
+    $("#lens-filter").placeholder = T().filter;
     $("#about-body").innerHTML = T().aboutHtml;
-    const sel = $("#lens");
-    sel.innerHTML = GROUPS.map((g) => `<optgroup label="${esc(g[state.lang])}">${IND.filter((d) => d.g === g.id)
-      .map((d) => `<option value="${d.k}">${esc(label(d))}</option>`).join("")}</optgroup>`).join("");
-    sel.value = state.lens;
-    const lv = $("#levels");
-    lv.innerHTML = ["auto", ...LEVELS].map((l) => `<button data-l="${l}" class="${state.level === l ? "on" : ""}">${esc(T()[l])}</button>`).join("");
+    $("#lang").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.lang === state.lang));
+    $("#levels").innerHTML = ["auto", ...LEVELS].map((l) => `<button data-l="${l}" class="${state.level === l ? "on" : ""}">${esc(T()[l])}</button>`).join("");
+    renderLensButton();
+    renderLensList();
+  }
+  function renderLensButton() {
+    const ind = IND_BY[state.lens];
+    $("#lens-group").textContent = GROUPS.find((g) => g.id === ind.g)[state.lang];
+    $("#lens-name").textContent = label(ind);
+  }
+  function renderLensList() {
+    const q = norm($("#lens-filter").value.trim());
+    $("#lens-list").innerHTML = GROUPS.map((g) => {
+      const items = IND.filter((d) => d.g === g.id && (!q || norm(label(d)).includes(q) || norm(g[state.lang]).includes(q)));
+      if (!items.length) return "";
+      return `<div class="lg"><h4>${esc(g[state.lang])}</h4>${items.map((d) =>
+        `<button data-k="${d.k}" class="${d.k === state.lens ? "on" : ""}">${esc(label(d))}</button>`).join("")}</div>`;
+    }).join("");
+  }
+  function openLensMenu(open) {
+    const m = $("#lens-menu");
+    m.hidden = !open;
+    $("#lens-btn").setAttribute("aria-expanded", String(open));
+    if (open) { $("#lens-filter").value = ""; renderLensList(); $("#lens-filter").focus(); }
   }
 
   function setLevel(l) {
@@ -338,7 +362,7 @@
   function setLens(k) {
     state.lens = k;
     state.hoverBin = null;
-    $("#lens").value = k;
+    renderLensButton();
     applyLayers();
     renderLegend();
     renderInfo();
@@ -346,84 +370,105 @@
   }
 
   // ------------------------------------------------------------ UI: info panel
-  function bigValue(lvl, i) {
-    const k = state.lens, v = i === null ? deVal(k) : val(lvl, i, k);
+  const sortedCache = new Map();
+  function percentile(lvl, k, v) {
+    const key = lvl + "|" + k;
+    if (!sortedCache.has(key)) sortedCache.set(key, values(lvl, k).sort((a, b) => a - b));
+    const s = sortedCache.get(key);
+    let lo = 0, hi = s.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < v) lo = m + 1; else hi = m; }
+    let up = lo;
+    while (up < s.length && s[up] === v) up++;
+    return s.length ? (100 * (lo + up) / 2) / s.length : 0;
+  }
+
+  function hero(lvl, i) {
+    const k = state.lens, v = i === null ? deVal(k) : val(lvl, i, k), dv = deVal(k);
     const color = i === null ? colorFor(visibleLevel(), k, v) : colorFor(lvl, k, v);
-    return `<div class="big"><div class="swatch" style="background:${color}"></div><div>
-      <div class="big-val">${esc(v === null ? "–" : fmt(k, v))}</div><div class="big-lab">${esc(label(IND_BY[k]))}</div></div></div>
-      ${v === null ? `<div class="muted">${esc(T().noData)}</div>` : ""}`;
+    let cmp = "";
+    if (i !== null && v !== null && dv !== null) {
+      const p = percentile(lvl, k, v);
+      cmp = `<div class="hd">${esc(T().germany)} <em>${esc(fmt(k, dv))}</em> · ${esc(T().pctOf(Math.round(p), T().units[lvl]))}</div>`;
+    }
+    return `<div class="hero" style="border-left-color:${color}">
+      <div class="hv">${esc(v === null ? "–" : fmt(k, v))}</div><div class="hl">${esc(label(IND_BY[k]))}</div>${cmp}</div>
+      ${v === null ? `<div class="note">${esc(T().noData)}</div>` : ""}`;
   }
 
-  function linkTo(lvl, id, text) {
-    return `<a data-sel="${lvl}:${esc(id)}">${esc(text)}</a>`;
+  function linkTo(lvl, id, text) { return `<a data-sel="${lvl}:${esc(id)}">${esc(text)}</a>`; }
+
+  function stats(lvl, i) {
+    const pop = i === null ? deVal("pop") : val(lvl, i, "pop");
+    const area = i === null ? de.area[0] : D[lvl].area[i];
+    const dens = i === null ? deVal("density") : val(lvl, i, "density");
+    return `<div class="stats"><div><b>${fmtInt(pop)}</b><span>${esc(T().popShort)}</span></div>
+      <div><b>${nf(0).format(area)}</b><span>km² ${esc(T().land)}</span></div>
+      <div><b>${dens === null ? "–" : fmtInt(dens)}</b><span>${esc(T().perKm2)}</span></div></div>`;
   }
 
-  function ageChart(lvl, i) {
-    const a = i === null ? de.age[0] : D[lvl].age[i];
-    const ref = de.age[0];
+  function ageCols(lvl, i) {
+    const a = i === null ? de.age[0] : D[lvl].age[i], ref = de.age[0];
     if (!a || a.every((x) => x === null)) return "";
-    const W = 330, rowH = 17, labW = 44, max = Math.max(...a.map((x) => x || 0), ...ref, 1);
-    const sx = (v) => ((W - labW - 44) * v) / max;
-    let s = `<svg class="agechart" viewBox="0 0 ${W} ${rowH * 9 + 4}" role="img">`;
-    for (let r = 8; r >= 0; r--) {
-      const y = (8 - r) * rowH + 2, v = a[r] || 0;
-      s += `<text x="${labW - 6}" y="${y + 12}" text-anchor="end">${window.AGE_GROUPS[r]}</text>`;
-      s += `<rect x="${labW}" y="${y + 2}" width="${sx(v)}" height="${rowH - 5}" rx="2" fill="#5c85d6"></rect>`;
-      if (i !== null) s += `<rect x="${labW}" y="${y + 1}" width="${sx(ref[r])}" height="${rowH - 3}" fill="none" stroke="#16181d" stroke-width="1" stroke-dasharray="2 2"></rect>`;
-      s += `<text x="${labW + Math.max(sx(v), i !== null ? sx(ref[r]) : 0) + 5}" y="${y + 12}">${esc(fmt("u18", v))}</text>`;
+    const W = 340, H = 110, top = 14, bot = 18, n = 9, gap = 6, cw = (W - gap * (n - 1)) / n;
+    const max = Math.max(...a.map((x) => x || 0), ...ref, 1);
+    const y = (v) => top + (H - top - bot) * (1 - v / max);
+    const color = colorAt(SEQ, 0.75);
+    let s = `<svg class="agecols" viewBox="0 0 ${W} ${H}" role="img">`;
+    for (let r = 0; r < n; r++) {
+      const x = r * (cw + gap), v = a[r] || 0;
+      s += `<rect x="${x}" y="${y(v)}" width="${cw}" height="${H - bot - y(v)}" rx="2" fill="${color}" opacity="${i === null ? 0.85 : 1}"></rect>`;
+      if (i !== null) s += `<line x1="${x - 1}" x2="${x + cw + 1}" y1="${y(ref[r])}" y2="${y(ref[r])}" stroke="#ece9e4" stroke-width="2"></line>`;
+      s += `<text x="${x + cw / 2}" y="${y(Math.max(v, i !== null ? ref[r] : 0)) - 4}" text-anchor="middle">${nf(0).format(v)}</text>`;
+      s += `<text x="${x + cw / 2}" y="${H - 4}" text-anchor="middle">${window.AGE_GROUPS[r]}</text>`;
     }
     return s + "</svg>";
   }
 
   function profile(lvl, i) {
-    let h = `<div class="sec"><h3>${esc(T().profile)}</h3>
-      <div class="plegend"><span><i class="pdot-l" style="width:9px;height:9px;border-radius:50%;background:#5c85d6;border:1.5px solid #1b2a52"></i>${esc(nameOf(lvl, i) || "")}</span>
-      <span><i style="width:1.5px;height:11px;background:#555b66"></i>${esc(T().vsDE)}</span></div>`;
+    let h = `<div class="block"><h3>${esc(T().profile)}<small>${esc(T().pctKey(T().units[lvl]))}</small></h3>`;
     for (const g of GROUPS) {
       h += `<div class="pgroup">${esc(g[state.lang])}</div>`;
       for (const ind of IND.filter((d) => d.g === g.id)) {
-        const v = val(lvl, i, ind.k), s = scale(lvl, ind.k), dv = deVal(ind.k);
-        const pos = (x) => `calc(6px + ${(Math.min(1, Math.max(0, s.t(x))) * 100).toFixed(1)}% - ${(Math.min(1, Math.max(0, s.t(x))) * 12).toFixed(1)}px)`;
-        h += `<div class="prow ${ind.k === state.lens ? "on" : ""}" data-k="${ind.k}"><span>${esc(label(ind))}</span>
-          <span class="pv">${esc(fmt(ind.k, v))}</span><span class="ptrack">
-          ${dv !== null ? `<span class="ptick" style="left:${pos(dv)}"></span>` : ""}
-          ${v !== null ? `<span class="pdot" style="left:${pos(v)};background:${colorFor(lvl, ind.k, v)}"></span>` : ""}</span></div>`;
+        const v = val(lvl, i, ind.k), dv = deVal(ind.k);
+        const p = v === null ? null : percentile(lvl, ind.k, v);
+        const pd = dv === null ? null : percentile(lvl, ind.k, dv);
+        h += `<div class="prow ${ind.k === state.lens ? "on" : ""}" data-k="${ind.k}" title="${esc(T().germany)}: ${esc(fmt(ind.k, dv))}">
+          <span>${esc(label(ind))}</span><span class="pv">${esc(fmt(ind.k, v))}</span>
+          <span class="pbar">${p !== null ? `<i style="width:${p.toFixed(1)}%"></i>` : ""}
+          ${pd !== null ? `<b style="left:calc(${pd.toFixed(1)}% - 1px)"></b>` : ""}</span></div>`;
       }
     }
     return h + "</div>";
   }
 
-  function extremes() {
+  function ranking() {
     const L = D.gem; if (!L) return "";
-    const k = state.lens, ci = L.ci[k], pi = L.ci.pop;
-    const rows = [];
+    const k = state.lens, ci = L.ci[k], pi = L.ci.pop, rows = [];
     L.rows.forEach((r, i) => { if (r[pi] >= 10000 && r[ci] !== null) rows.push([r[ci], i]); });
     rows.sort((a, b) => b[0] - a[0]);
     const li = (arr) => arr.map(([v, i]) => `<li>${linkTo("gem", L.ids[i], L.names[i])}<span>${esc(fmt(k, v))}</span></li>`).join("");
-    return `<div class="sec"><h3>${esc(T().extremes)}</h3><div class="muted">${esc(T().extremesSub)}</div>
-      <div class="ext"><div><h4>${esc(T().highest)}</h4><ol>${li(rows.slice(0, 5))}</ol></div>
-      <div><h4>${esc(T().lowest)}</h4><ol>${li(rows.slice(-5).reverse())}</ol></div></div></div>`;
+    return `<div class="block"><h3>${esc(T().extremes)}<small>${esc(T().extremesSub)}</small></h3>
+      <div class="rank"><div><h4>↑ ${esc(T().highest)}</h4><ol>${li(rows.slice(0, 5))}</ol></div>
+      <div><h4>↓ ${esc(T().lowest)}</h4><ol>${li(rows.slice(-5).reverse())}</ol></div></div></div>`;
   }
 
   function renderInfo() {
-    const el = $("#info");
     const t = T();
     let h = "";
     if (!state.sel) {
-      h += `<div class="kicker">${esc(t.whole)}</div><div class="place-name">${esc(t.germany)}</div>
-        <div class="place-sub">${esc(t.population)}: <b>${fmtInt(deVal("pop"))}</b></div>`;
-      h += bigValue(null, null);
-      h += `<div class="muted">${esc(t.tap)}</div>`;
-      h += extremes();
-      h += `<div class="sec"><h3>${esc(t.ageStructure)}</h3>${ageChart(null, null)}</div>`;
+      h += `<div class="kicker"><span>${esc(t.whole)}</span></div><div class="place-name">${esc(t.germany)}</div>`;
+      h += stats(null, null) + hero(null, null);
+      h += `<div class="note">${esc(t.tap)}</div>`;
+      h += ranking();
+      h += `<div class="block"><h3>${esc(t.ageStructure)}<small>%</small></h3>${ageCols(null, null)}</div>`;
     } else {
       const { lvl, id } = state.sel, i = idx(lvl, id), L = D[lvl];
       let kick = "", sub = "";
       if (lvl === "hex") kick = t.hexOf(nf(1).format(L.area[i]));
       if (lvl === "gem") {
-        kick = `${t.gemL}${L.bez[i] && !/^Gemeinde$/.test(L.bez[i]) ? " · " + L.bez[i] : ""}`;
+        kick = `${t.gemL}${L.bez[i] && L.bez[i] !== "Gemeinde" ? " · " + L.bez[i] : ""}`;
         const ki = idx("krs", id.slice(0, 5)), la = idx("lan", id.slice(0, 2));
-        sub = [ki !== undefined ? linkTo("krs", id.slice(0, 5), nameOf("krs", ki)) : "", la !== undefined ? linkTo("lan", id.slice(0, 2), nameOf("lan", la)) : ""].filter(Boolean).join(", ");
+        sub = [ki !== undefined ? linkTo("krs", id.slice(0, 5), nameOf("krs", ki)) : "", la !== undefined ? linkTo("lan", id.slice(0, 2), nameOf("lan", la)) : ""].filter(Boolean).join(" · ");
       }
       if (lvl === "krs") {
         kick = `${t.krsL} · ${L.bez[i]}`;
@@ -432,59 +477,57 @@
       }
       if (lvl === "lan") kick = t.lanL;
       h += `<div class="kicker"><span>${esc(kick)}</span><button class="x" id="sel-close" aria-label="${esc(t.close)}">×</button></div>
-        <div class="place-name">${esc(nameOf(lvl, i) || "–")}</div>
-        ${sub ? `<div class="place-sub">${sub}</div>` : ""}
-        <div class="place-sub">${esc(t.population)}: <b>${fmtInt(val(lvl, i, "pop"))}</b></div>`;
-      h += bigValue(lvl, i);
-      h += `<div class="meta-line">${esc(t.germany)}: ${esc(fmt(state.lens, deVal(state.lens)))}</div>`;
-      if (lvl !== "hex") h += `<div class="meta-line">${esc(t.landArea)}: ${nf(1).format(L.area[i])} km²</div>`;
+        <div class="place-name">${esc(nameOf(lvl, i) || "–")}</div>${sub ? `<div class="place-sub">${sub}</div>` : ""}`;
+      h += stats(lvl, i) + hero(lvl, i);
       if (lvl === "hex" && L.comp[i] && L.comp[i].length) {
-        h += `<div class="meta-line" style="margin-top:6px">${esc(t.livesIn)} ${L.comp[i].filter(([, p]) => p > 0).map(([ags, p]) => {
+        h += `<div class="lives">${esc(t.livesIn)} ${L.comp[i].filter(([, p]) => p > 0).map(([ags, p]) => {
           const gi = idx("gem", ags);
           return `${gi !== undefined ? linkTo("gem", ags, nameOf("gem", gi)) : esc(ags)} ${p}%`;
         }).join(", ")}</div>`;
       }
       h += profile(lvl, i);
-      h += `<div class="sec"><h3>${esc(t.ageStructure)}</h3><div class="muted">${esc(t.ageNote)}</div>${ageChart(lvl, i)}</div>`;
+      h += `<div class="block"><h3>${esc(t.ageStructure)}<small>${esc(t.ageNote)}</small></h3>${ageCols(lvl, i)}</div>`;
     }
-    el.innerHTML = h;
+    $("#info").innerHTML = h;
     const c = $("#sel-close"); if (c) c.onclick = () => select(null);
   }
 
-  // ------------------------------------------------------------ legend / histogram
+  // ------------------------------------------------------------ legend: histogram + colour bar
   function renderLegend() {
     const lvl = visibleLevel(), k = state.lens, ind = IND_BY[k], L = D[lvl], el = $("#legend");
     if (!L) { el.innerHTML = ""; return; }
     const s = scale(lvl, k), vs = values(lvl, k);
-    const NB = 30, counts = new Array(NB).fill(0);
-    const binOf = (v) => Math.min(NB - 1, Math.max(0, Math.floor(s.t(v) * NB)));
-    vs.forEach((v) => counts[binOf(v)]++);
-    const maxC = Math.max(...counts, 1), W = 308, H = 64, bw = W / NB;
+    const NB = 40, counts = new Array(NB).fill(0);
+    vs.forEach((v) => counts[Math.min(NB - 1, Math.max(0, Math.floor(s.t(v) * NB)))]++);
+    const maxC = Math.max(...counts, 1), W = 332, H = 46, bw = W / NB, barY = H + 4;
     const edges = (b) => [b === 0 ? -Infinity : s.inv(b / NB), b === NB - 1 ? Infinity : s.inv((b + 1) / NB)];
-    let svg = `<svg viewBox="0 0 ${W} ${H + 30}">`;
+    const grad = s.ramp.map((c, j) => `<stop offset="${(100 * j) / (s.ramp.length - 1)}%" stop-color="${c}"/>`).join("");
+    let svg = `<svg viewBox="0 0 ${W} ${H + 44}"><defs><linearGradient id="lg">${grad}</linearGradient></defs>`;
     counts.forEach((c, b) => {
-      const h = c ? Math.max(2, (H - 4) * Math.sqrt(c / maxC)) : 0;
-      svg += `<rect class="bar" data-b="${b}" x="${b * bw + 0.5}" y="${H - h}" width="${bw - 1}" height="${h}" fill="${colorAt(s.ramp, (b + 0.5) / NB)}"></rect>`;
-      svg += `<rect class="bar" data-b="${b}" x="${b * bw}" y="0" width="${bw}" height="${H}" fill="transparent"></rect>`;
+      const h = c ? Math.max(1.5, (H - 2) * Math.sqrt(c / maxC)) : 0;
+      svg += `<rect x="${b * bw + 0.5}" y="${H - h}" width="${bw - 1}" height="${h}" fill="#4a505d"></rect>`;
+      svg += `<rect class="hit" data-b="${b}" x="${b * bw}" y="0" width="${bw}" height="${H + 14}" fill="transparent"></rect>`;
     });
-    const mark = (v, txt, y, strong) => {
+    svg += `<rect x="0" y="${barY}" width="${W}" height="10" rx="2" fill="url(#lg)"></rect>`;
+    const mark = (v, txt, strong) => {
       if (v === null || v === undefined) return "";
       const x = Math.min(1, Math.max(0, s.t(v))) * W;
-      const anchor = x < 60 ? "start" : x > W - 60 ? "end" : "middle";
-      return `<line x1="${x}" x2="${x}" y1="${strong ? 0 : 6}" y2="${H + 2}" stroke="#16181d" stroke-width="${strong ? 1.6 : 1}" ${strong ? "" : 'stroke-dasharray="3 2"'}></line>
-        <text x="${x}" y="${y}" text-anchor="${anchor}" style="font-weight:${strong ? 600 : 400}">${esc(txt)}</text>`;
+      const anchor = x < 70 ? "start" : x > W - 70 ? "end" : "middle";
+      const yT = strong ? barY + 38 : barY + 25;
+      return `<path d="M${x} ${barY + 11} l-4 6 h8 z" fill="${strong ? "#f2a93b" : "#ece9e4"}"></path>
+        <text x="${x}" y="${yT}" text-anchor="${anchor}" style="fill:${strong ? "#f2a93b" : "#ece9e4"}">${esc(txt)}</text>`;
     };
-    svg += mark(deVal(k), `${T().germany} ${fmt(k, deVal(k), true)}`, H + 14, false);
+    svg += mark(deVal(k), `${T().germany} ${fmt(k, deVal(k), true)}`, false);
     if (state.sel) {
-      const i = idx(state.sel.lvl, state.sel.id), v = i !== undefined ? val(state.sel.lvl, i, k) : null;
-      if (i !== undefined) svg += mark(v, `${nameOf(state.sel.lvl, i)} ${fmt(k, v, true)}`, H + 27, true);
+      const i = idx(state.sel.lvl, state.sel.id);
+      if (i !== undefined) svg += mark(val(state.sel.lvl, i, k), `${nameOf(state.sel.lvl, i)} ${fmt(k, val(state.sel.lvl, i, k), true)}`, true);
     }
-    svg += "</svg>";
-    el.innerHTML = `<div class="lt"><b>${esc(label(ind))}</b><small>Zensus 2022${k === "chg" ? " · 2011" : ""}</small></div>
-      <p>${esc(desc(ind))}</p>${svg}
-      <div class="lfoot"><span>≤ ${esc(fmt(k, s.lo))}</span><span>≥ ${esc(fmt(k, s.hi))}</span></div>
+    svg += `<text x="0" y="${barY - 3 - H + 8}" style="fill:#807c77">${esc(fmt(k, s.lo, true))}</text>
+      <text x="${W}" y="${barY - 3 - H + 8}" text-anchor="end" style="fill:#807c77">${esc(fmt(k, s.hi, true))}</text></svg>`;
+    el.innerHTML = `<div class="ls">${esc(T().legendSrc(k === "chg"))} · ${esc(T().units[lvl])}</div>
+      <div class="lt">${esc(label(ind))}</div><p>${esc(desc(ind))}</p>${svg}
       <div class="hint">${esc(T().legendHint(vs.length, T().units[lvl]))}</div>`;
-    el.querySelectorAll("rect.bar").forEach((r) => {
+    el.querySelectorAll("rect.hit").forEach((r) => {
       r.addEventListener("mouseenter", () => { state.hoverBin = { lvl, range: edges(+r.dataset.b) }; map.setPaintProperty(`${lvl}-fill`, "fill-opacity", opacityExpr(lvl)); });
     });
     el.querySelector("svg").addEventListener("mouseleave", () => { state.hoverBin = null; map.setPaintProperty(`${lvl}-fill`, "fill-opacity", opacityExpr(lvl)); });
@@ -533,6 +576,7 @@
     inp.addEventListener("blur", () => setTimeout(() => { items = []; draw(); }, 150));
   }
 
+
   // ------------------------------------------------------------ boot
   async function main() {
     const [st, dE, lan, krs, hex, gem] = await Promise.all([baseStyle(), loadValues("de"), loadValues("lan"), loadValues("krs"), loadValues("hex"), loadValues("gem")]);
@@ -540,10 +584,10 @@
     renderStatic();
     map = new maplibregl.Map({
       container: "map", style: st, hash: "map", center: [10.4, 51.15], zoom: 5.6, minZoom: 4, maxZoom: 13,
-      attributionControl: { compact: innerWidth < 860, customAttribution: "Daten: Zensus 2022 © Statistische Ämter des Bundes und der Länder, dl-de/by-2-0 · Grenzen © GeoBasis-DE / BKG (2025)" },
+      attributionControl: { compact: true, customAttribution: "Daten: Zensus 2022 © Statistische Ämter des Bundes und der Länder, dl-de/by-2-0 · Grenzen © GeoBasis-DE / BKG (2025)" },
     });
-    if (!location.hash.includes("map=")) map.fitBounds([[5.87, 47.27], [15.04, 55.06]], { padding: innerWidth > 860 ? { left: 410, right: 40, top: 70, bottom: 20 } : 20, duration: 0 });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    if (!location.hash.includes("map=")) map.fitBounds([[5.87, 47.27], [15.04, 55.06]], { padding: mapPadding(), duration: 0 });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     map.on("load", async () => {
       addDataLayers();
       await Promise.all([loadGeo("hex"), loadGeo("lan"), loadGeo("krs")]);
@@ -558,16 +602,26 @@
     buildSearch();
     initSearch();
 
-    $("#lens").addEventListener("change", (e) => setLens(e.target.value));
+    $("#lens-btn").addEventListener("click", (e) => { e.stopPropagation(); openLensMenu($("#lens-menu").hidden); });
+    $("#lens-filter").addEventListener("input", renderLensList);
+    $("#lens-filter").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { const b = $("#lens-list button"); if (b) { setLens(b.dataset.k); openLensMenu(false); } }
+    });
+    $("#lens-list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { setLens(b.dataset.k); openLensMenu(false); } });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".picker")) openLensMenu(false); });
     $("#levels").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setLevel(b.dataset.l); });
-    $("#btn-lang").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "de" : "en";
+    $("#lang").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || b.dataset.lang === state.lang) return;
+      state.lang = b.dataset.lang;
       renderStatic(); buildSearch(); renderInfo(); renderLegend(); writeHash();
     });
     $("#btn-about").addEventListener("click", () => { $("#about").hidden = false; });
     $("#about-close").addEventListener("click", () => { $("#about").hidden = true; });
     $("#about").addEventListener("click", (e) => { if (e.target.id === "about") $("#about").hidden = true; });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#about").hidden = true; });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { $("#about").hidden = true; openLensMenu(false); }
+      if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#search").focus(); }
+    });
     $("#info").addEventListener("click", (e) => {
       const a = e.target.closest("[data-sel]");
       if (a) { const [l, id] = a.dataset.sel.split(":"); select({ lvl: l, id }, true); return; }

@@ -144,25 +144,30 @@ window.AGE_GROUPS = ["0–9", "10–19", "20–29", "30–39", "40–49", "50–
 
 window.STR = {
   en: {
-    title: "Wabenatlas",
-    tagline: "Germany by hexagon and municipality, from the 2022 census",
+    title: "German atlas",
+    tagline: "The 2022 census, mapped by grid cell and municipality",
+    filter: "Filter indicators…", popShort: "residents", land: "land", perKm2: "per km²",
+    pctOf: (p, u) => `higher than ${p}% of ${u}`,
+    pctKey: (u) => `bar = percentile among ${u} · tick = Germany`,
+    legendSrc: (c) => c ? "Zensus 2011 → 2022" : "Zensus 2022",
+
     about: "About", other: "Deutsch", search: "Search a municipality, district or state…",
     whole: "Whole country", germany: "Germany", population: "Population (2022)",
-    tap: "Click a hexagon or area on the map, or search for one.",
+    tap: "Click a cell or area on the map, or search above.",
     extremes: "Extremes", extremesSub: "Among municipalities with 10,000+ people",
     highest: "Highest", lowest: "Lowest", ageStructure: "Age structure",
-    ageNote: "Share of residents by age group. Outline: Germany.",
+    ageNote: "% of residents · line = Germany",
     profile: "Profile: every indicator", vsDE: "Germany",
-    hexOf: (a) => `Hexagon · ${a} km² of land`, landArea: "Land area", livesIn: "Its people live in:",
-    auto: "Auto", hex: "Hexagons", gem: "Municipalities", krs: "Districts", lan: "States",
+    hexOf: (a) => `Grid cell · ${a} km² land`, landArea: "Land area", livesIn: "Its people live in:",
+    auto: "Auto", hex: "Grid", gem: "Municipalities", krs: "Districts", lan: "States",
     gemL: "Municipality", krsL: "District", lanL: "State",
     noData: "No data (too few people or dwellings)",
-    legendHint: (n, u) => `${n.toLocaleString("en")} ${u} · hover the bars to highlight those places`,
-    units: { hex: "hexagons", gem: "municipalities", krs: "districts", lan: "states" },
+    legendHint: (n, u) => `${n.toLocaleString("en")} ${u} · hover the histogram to highlight places`,
+    units: { hex: "grid cells", gem: "municipalities", krs: "districts", lan: "states" },
     close: "Close", inside: "in",
     aboutHtml: `
       <h2>About this map</h2>
-      <p>Wabenatlas shows results of the <b>2022 German census</b> (Zensus 2022, reference date 15 May 2022) on a grid of
+      <p>German atlas shows results of the <b>2022 German census</b> (Zensus 2022, reference date 15 May 2022) on a grid of
       hexagons of 50&nbsp;km² and for every municipality, district and state.</p>
       <h3>How the numbers are made</h3>
       <p>All values come from the census results published on a 1&nbsp;km grid. Each 1&nbsp;km cell is assigned to
@@ -182,25 +187,30 @@ window.STR = {
       </ul>`,
   },
   de: {
-    title: "Wabenatlas",
-    tagline: "Deutschland in Waben und Gemeinden, nach dem Zensus 2022",
+    title: "German atlas",
+    tagline: "Der Zensus 2022 nach Rasterzelle und Gemeinde",
+    filter: "Indikatoren filtern…", popShort: "Einwohner", land: "Landfläche", perKm2: "je km²",
+    pctOf: (p, u) => `höher als ${p} % der ${u}`,
+    pctKey: (u) => `Balken = Perzentil unter ${u} · Strich = Deutschland`,
+    legendSrc: (c) => c ? "Zensus 2011 → 2022" : "Zensus 2022",
+
     about: "Info", other: "English", search: "Gemeinde, Kreis oder Land suchen…",
     whole: "Ganzes Land", germany: "Deutschland", population: "Einwohner (2022)",
-    tap: "Klicken Sie auf eine Wabe oder ein Gebiet in der Karte oder suchen Sie danach.",
+    tap: "Klicken Sie auf eine Zelle oder ein Gebiet, oder nutzen Sie die Suche.",
     extremes: "Extremwerte", extremesSub: "Unter Gemeinden mit 10.000+ Einwohnern",
     highest: "Höchste", lowest: "Niedrigste", ageStructure: "Altersstruktur",
-    ageNote: "Anteil der Einwohner nach Altersgruppe. Umriss: Deutschland.",
+    ageNote: "% der Einwohner · Linie = Deutschland",
     profile: "Profil: alle Indikatoren", vsDE: "Deutschland",
-    hexOf: (a) => `Wabe · ${a.replace(".", ",")} km² Landfläche`, landArea: "Landfläche", livesIn: "Die Bewohner leben in:",
-    auto: "Auto", hex: "Waben", gem: "Gemeinden", krs: "Kreise", lan: "Länder",
+    hexOf: (a) => `Rasterzelle · ${a} km² Land`, landArea: "Landfläche", livesIn: "Die Bewohner leben in:",
+    auto: "Auto", hex: "Raster", gem: "Gemeinden", krs: "Kreise", lan: "Länder",
     gemL: "Gemeinde", krsL: "Kreis", lanL: "Land",
     noData: "Keine Daten (zu wenige Personen oder Wohnungen)",
-    legendHint: (n, u) => `${n.toLocaleString("de")} ${u} · Balken überfahren, um Orte hervorzuheben`,
-    units: { hex: "Waben", gem: "Gemeinden", krs: "Kreise", lan: "Länder" },
+    legendHint: (n, u) => `${n.toLocaleString("de")} ${u} · Histogramm überfahren, um Orte hervorzuheben`,
+    units: { hex: "Rasterzellen", gem: "Gemeinden", krs: "Kreise", lan: "Länder" },
     close: "Schließen", inside: "in",
     aboutHtml: `
       <h2>Über diese Karte</h2>
-      <p>Der Wabenatlas zeigt Ergebnisse des <b>Zensus 2022</b> (Stichtag 15. Mai 2022) auf einem Raster aus Waben mit je
+      <p>German atlas zeigt Ergebnisse des <b>Zensus 2022</b> (Stichtag 15. Mai 2022) auf einem Raster aus Waben mit je
       50&nbsp;km² sowie für jede Gemeinde, jeden Kreis und jedes Land.</p>
       <h3>Wie die Werte entstehen</h3>
       <p>Alle Werte stammen aus den Zensus-Ergebnissen im 1-km-Gitter. Jede 1-km-Zelle wird der Wabe zugeordnet, in der
