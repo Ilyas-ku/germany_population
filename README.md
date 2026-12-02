@@ -1,6 +1,10 @@
 # German atlas — the 2022 German census on a map
 
 Interactive map of the 2022 German census (Zensus 2022): ~7,500 hexagonal grid cells of 50 km², all 10,949 municipalities,
+
+![German atlas](screenshot.png)
+
+Live: https://ilyas-ku.github.io/germany_population/docs/
 400 districts and 16 states, with 64 indicators (population, age, citizenship, religion, households,
 housing, rents, buildings, heating). English and German UI.
 
