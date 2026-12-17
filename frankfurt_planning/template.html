@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Франкфурт: что планируется построить</title>
+<meta name="claude:search" content="Карта планируемых городских и транспортных проектов Франкфурта-на-Майне: зоны городского развития (Städtebauliche Entwicklungsmaßnahmen), Bebauungspläne в процедуре с {SINCE} года, строящиеся и предлагаемые рельсовые линии (RTW, U5 Europaviertel, Nordmainische S-Bahn, Fernbahntunnel, Gesamtverkehrsplan Schiene 2035). Слои переключаются, наведение показывает детали.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#5d5753,#b3a9a3);--line:light-dark(#e6e1de,#33291f);--base:light-dark(#f4f1ef,#1d1714);--water:light-dark(#bcd7ef,#2a4560);
+--sem:#ff4a1c;--bp:#6b4fd8;--build:light-dark(#111,#f3ece8);--gvp:#12896b;--db:#c7300c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 40px}
+h1{font:800 clamp(32px,5vw,52px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px;max-width:24ch}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.tabs button{font:600 14px "Instrument Sans",sans-serif;min-height:40px;padding:0 14px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=false]{opacity:.45}
+.tabs i{display:inline-block;width:18px;height:10px;border-radius:2px}
+button:focus-visible{outline:3px solid var(--sem);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none}
+svg{display:block;width:100%;height:auto;cursor:grab}
+svg.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px/1 sans-serif;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.35;display:none;max-width:280px}
+.tip b{font-size:15px}
+.a{cursor:pointer;vector-effect:non-scaling-stroke}
+.a.sem{fill:var(--sem);fill-opacity:.28;stroke:var(--sem);stroke-width:1.5}
+.a.bp{fill:var(--bp);fill-opacity:.45;stroke:var(--bp);stroke-width:1}
+.a:hover,.a.on{fill-opacity:.75;stroke:var(--ink);stroke-width:2}
+.t{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.t.build{stroke:var(--build);stroke-width:4}
+.t.gvp{stroke:var(--gvp);stroke-width:4;stroke-dasharray:7 5}
+.t:hover,.t.on{stroke-width:7}
+.hit{fill:none;stroke:transparent;stroke-width:16;vector-effect:non-scaling-stroke;cursor:pointer}
+.p{cursor:pointer;stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}
+.p.gvp{fill:var(--gvp)}.p.db{fill:var(--db)}.p.build{fill:var(--build)}
+.p.on{stroke:var(--ink);stroke-width:3}
+.side h2{font:700 22px/1.2 "Sofia Sans Condensed",sans-serif;margin:18px 0 6px}
+.side h2:first-child{margin-top:0}
+.list{max-height:420px;overflow-y:auto}
+.it{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;padding:4px 6px;border-radius:4px;cursor:pointer}
+.it:hover,.it.on{background:var(--base)}
+.it i{width:12px;height:12px;border-radius:2px;display:block;align-self:center}
+.it span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:14px;min-height:64px}
+.card b{font-size:16px}
+.card a{color:inherit}
+.notes{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:14px;max-width:84ch}
+.notes p{margin:0 0 8px}.notes a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Что планирует Франкфурт: новые кварталы и рельсовые линии</h1>
+<p class="lead">Две зоны городского развития, {N_BP} Bebauungspläne в процедуре (решение о составлении с {SINCE} года) и 15 рельсовых проектов: строящиеся, проект DB и рекомендации Gesamtverkehrsplan Schiene 2035. Наведите или нажмите на объект; карту можно двигать и масштабировать.</p>
+<div class="tabs" role="group" aria-label="Слои">
+  <button data-l="sem" aria-pressed="true"><i style="background:var(--sem)"></i>Зоны развития (SEM)</button>
+  <button data-l="bp" aria-pressed="true"><i style="background:var(--bp)"></i>Bebauungspläne в процедуре</button>
+  <button data-l="build" aria-pressed="true"><i style="background:var(--build)"></i>Рельсы: строятся</button>
+  <button data-l="gvp" aria-pressed="true"><i style="background:repeating-linear-gradient(90deg,var(--gvp) 0 6px,transparent 6px 9px)"></i>Рельсы: предложения GVP 2035</button>
+  <button data-l="db" aria-pressed="true"><i style="background:var(--db);border-radius:50%;width:10px"></i>Fernbahntunnel (DB)</button>
+</div>
+<div class="grid">
+  <div class="mapbox" id="mapbox">
+    <svg id="map" role="img" aria-label="Карта проектов Франкфурта"><g id="vp"></g></svg>
+    <div class="zoom"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zre" aria-label="Сбросить" style="font-size:14px">⟲</button></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="side">
+    <div class="card" id="card">Выберите объект на карте или в списке.</div>
+    <h2>Рельсовые проекты</h2>
+    <div class="list" id="ltr"></div>
+    <h2>Территории, по площади</h2>
+    <div class="list" id="lar"></div>
+  </div>
+</div>
+<div class="notes">
+  <p><b>Зоны развития (SEM).</b> Städtebauliche Entwicklungsmaßnahme — особый правовой режим для крупного нового района. «Frankfurt Nordwest – Stadtteil der Quartiere» действует с 03.02.2026; для зоны «Zwischen Huthpark, Hauptfriedhof und Günthersburgpark» идут предварительные исследования (решение 2011).</p>
+  <p><b>Bebauungspläne.</b> Все планы со статусом «im Verfahren» и решением о составлении с {SINCE} года. Это не гарантия строительства: процедура может длиться годы или остановиться. Назначение (жильё, промышленность, зелень) в слое не указано, судить можно только по названию. Более старые «зависшие» процедуры (в основном садовые участки 1980–2000-х) не показаны.</p>
+  <p><b>Рельсы.</b> Линии нарисованы схематично, прямыми отрезками между опорными точками, а не по реальной трассе. Предложения Gesamtverkehrsplan Schiene 2035 одобрены магистратом в декабре 2025; решение городского собрания по ним я не проверял. Дорожные проекты (например, Riederwaldtunnel, перекрытие A661) не нанесены.</p>
+  <p><b>Источники.</b> Территории: planAS города, WFS <a href="https://planas.frankfurt.de/wfs/bebauungsplaene_geltungsbereiche?service=WFS&amp;request=GetCapabilities">bebauungsplaene_geltungsbereiche</a> и <a href="https://planas.frankfurt.de/wfs/entwicklungsmasznahmen?service=WFS&amp;request=GetCapabilities">entwicklungsmasznahmen</a> (лицензия dl-de/by-2-0). Подложка: WFS Stadtgebietsgliederung и SGK_Gewaesser. Рельсы: <a href="https://www.hessenschau.de/wirtschaft/neue-bruecke-und-groesseres-schienennetz-frankfurt-baut-s--und-u-bahnen-aus-v2,frankfurt-gesamtplan-schiene-2035-100.html">hessenschau, 19.01.2026</a>, DB, SBEV; ссылка у каждого проекта. Опорные точки: © участники OpenStreetMap (Nominatim).</p>
+</div>
+</main>
+<script>
+/*DATA*/
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d=1)=>v.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const ST={build:'строится',db:'планирование DB',gvp:'предложение GVP 2035'};
+let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+DATA.outline.forEach(p=>p.forEach(r=>r.forEach(([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)})));
+DATA.tr.forEach(t=>(t.line||[t.pt]).forEach(([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}));
+const pad=.004;minX-=pad;maxX+=pad;minY-=pad;maxY+=pad;
+const kx=Math.cos((minY+maxY)/2*Math.PI/180),K=1000;
+const W=(maxX-minX)*kx*K,H=(maxY-minY)*K;
+const X=([x,y])=>((x-minX)*kx*K).toFixed(2)+','+((maxY-y)*K).toFixed(2);
+const poly=ps=>ps.map(p=>p.map(r=>'M'+r.map(X).join('L')+'Z').join('')).join('');
+const svg=document.getElementById('map'),vp=document.getElementById('vp'),tip=document.getElementById('tip'),box=document.getElementById('mapbox');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const on={sem:true,bp:true,build:true,gvp:true,db:true};
+let sel=null;
+const items=[...DATA.areas.map((a,i)=>({...a,t:'a',i})),...DATA.tr.map((t,i)=>({...t,t:'t',i,k:t.s}))];
+const key=o=>o.t+o.i;
+function shapeOf(o){
+  if(o.t==='a')return `<path class="a ${o.k}${sel===key(o)?' on':''}" data-id="${key(o)}" fill-rule="evenodd" d="${poly(o.c)}"/>`;
+  if(o.line){const d='M'+o.line.map(X).join('L');return `<path class="t ${o.s}${sel===key(o)?' on':''}" d="${d}"/><path class="hit" data-id="${key(o)}" d="${d}"/>`}
+  const [x,y]=X(o.pt).split(',');return `<circle class="p ${o.s}${sel===key(o)?' on':''}" data-id="${key(o)}" cx="${x}" cy="${y}" r="${(7*W/(svg.clientWidth||800)/scale).toFixed(3)}"/>`;
+}
+let scale=1,tx=0,ty=0;
+function draw(){
+  const a=items.filter(o=>o.t==='a'&&on[o.k]).sort((p,q)=>q.ha-p.ha);
+  const t=items.filter(o=>o.t==='t'&&on[o.s]);
+  vp.innerHTML=`<g fill="var(--base)" stroke="var(--line)" stroke-width="1" style="vector-effect:non-scaling-stroke">${DATA.base.map(p=>`<path d="${poly(p)}" vector-effect="non-scaling-stroke"/>`).join('')}</g>`+
+   `<path d="${poly(DATA.main)}" fill="var(--water)" stroke="none"/>`+
+   `<path d="${poly(DATA.outline)}" fill="none" stroke="var(--mute)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`+
+   a.map(shapeOf).join('')+t.filter(o=>o.line).map(shapeOf).join('')+t.filter(o=>!o.line).map(shapeOf).join('');
+  vp.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`);
+}
+function desc(o){
+  if(o.t==='a')return `<b>${esc(o.n)}</b><br>${o.k==='sem'?'Städtebauliche Entwicklungsmaßnahme':'Bebauungsplan'} ${esc(o.id)} · ${esc(o.st)}<br>${fmt(o.ha)} га · ${o.k==='sem'&&o.st==='rechtsverbindlich'?'действует с':'решение о составлении'} ${esc(o.dt||'—')}`;
+  return `<b>${esc(o.n)}</b><br>${ST[o.s]}<br>${esc(o.d)}`;
+}
+function card(o){
+  const link=o.t==='a'?(o.url?`<br><a href="${esc(o.url)}" target="_blank" rel="noopener">Открыть в planAS ↗</a>`:''):`<br><a href="${esc(o.src)}" target="_blank" rel="noopener">Источник ↗</a>`;
+  document.getElementById('card').innerHTML=desc(o)+link;
+}
+function lists(){
+  const tr=items.filter(o=>o.t==='t'&&on[o.s]),ar=items.filter(o=>o.t==='a'&&on[o.k]).sort((p,q)=>q.ha-p.ha);
+  const sw={build:'var(--build)',gvp:'var(--gvp)',db:'var(--db)',sem:'var(--sem)',bp:'var(--bp)'};
+  document.getElementById('ltr').innerHTML=tr.map(o=>`<div class="it${sel===key(o)?' on':''}" data-id="${key(o)}"><i style="background:${sw[o.s]}"></i><span>${esc(o.n)}</span><span>${ST[o.s]}</span></div>`).join('');
+  document.getElementById('lar').innerHTML=ar.map(o=>`<div class="it${sel===key(o)?' on':''}" data-id="${key(o)}"><i style="background:${sw[o.k]}"></i><span>${esc(o.n)} <small style="color:var(--mute)">${esc(o.id)}</small></span><span>${fmt(o.ha,0)} га</span></div>`).join('');
+}
+const byId=id=>items.find(o=>key(o)===id);
+function render(){draw();lists()}
+function showTip(o,cx,cy){tip.innerHTML=desc(o);tip.style.display='block';const bw=box.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,cx+12),bw-tw)+'px';tip.style.top=(cy+14)+'px'}
+svg.addEventListener('pointermove',e=>{if(drag)return;const t=e.target.closest('[data-id]');if(!t){tip.style.display='none';return}const r=box.getBoundingClientRect();showTip(byId(t.dataset.id),e.clientX-r.left,e.clientY-r.top)});
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+function select(id){sel=id;const o=byId(id);if(o)card(o);render()}
+for(const L of ['ltr','lar'])document.getElementById(L).addEventListener('click',e=>{const t=e.target.closest('.it');if(t)select(t.dataset.id)});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{on[b.dataset.l]=!on[b.dataset.l];b.setAttribute('aria-pressed',on[b.dataset.l]);render()}));
+// pan & zoom
+let drag=null,moved=false;
+const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+function zoomAt(f,[px,py]){const ns=Math.min(12,Math.max(1,scale*f));tx=px-(px-tx)*ns/scale;ty=py-(py-ty)*ns/scale;scale=ns;if(scale===1){tx=0;ty=0}draw()}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.25:0.8,pt(e))},{passive:false});
+svg.addEventListener('pointerdown',e=>{drag={p:pt(e),tx,ty};moved=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);if(Math.abs(x-drag.p[0])+Math.abs(y-drag.p[1])>W/300){moved=true;svg.classList.add('drag');tip.style.display='none'}if(moved){tx=drag.tx+x-drag.p[0];ty=drag.ty+y-drag.p[1];vp.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`)}});
+svg.addEventListener('pointerup',e=>{const was=moved;drag=null;svg.classList.remove('drag');if(was)return;const t=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.dataset&&n.dataset.id);if(t)select(t.dataset.id)});
+document.getElementById('zin').onclick=()=>zoomAt(1.5,[W/2,H/2]);
+document.getElementById('zout').onclick=()=>zoomAt(1/1.5,[W/2,H/2]);
+document.getElementById('zre').onclick=()=>{scale=1;tx=0;ty=0;draw()};
+new ResizeObserver(()=>draw()).observe(svg);
+render();
+}
+</script>
+</body>
+</html>
