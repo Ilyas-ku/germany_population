@@ -6,6 +6,7 @@ Reads the source files in sources/ (see SOURCES.md) and writes:
 Needs openpyxl and poppler's pdftotext.
 """
 import csv
+import html
 import json
 import re
 import subprocess
@@ -35,7 +36,7 @@ def row(city, level, code, name, period, rec, rdef, pop, pdate, note=""):
     return dict(city=city, level=level, code=code, name=name, ref_period=period,
                 recipients=round(rec, 1) if isinstance(rec, float) else rec, recipients_def=rdef,
                 population=pop, population_date=pdate,
-                per_1000=round(1000 * rec / pop, 1), note=note)
+                per_1000=round(1000 * rec / pop, 1) if rec is not None else None, note=note)
 
 
 def check(label, parts, total, tol):
@@ -204,12 +205,13 @@ def berlin():
                      f"Stadtsumme enthält {lor['99999999']['lb']:,} keinem Bezirk zuordenbare Fälle"))
     plr = {k: v for k, v in lor.items() if v["level"] == 4}
     for k, v in sorted(plr.items()):
-        if k not in ew or ew[k] < 300:
+        if not ew.get(k):
             continue
-        out_p.append(row("Berlin", "Planungsraum", k, names[k], "2024-12", v["lb"], rdef, ew[k], "2024-12-31"))
-    print(f"  Berlin PLR: {len(plr)} in Anlage 2, {len(out_p)} kept (≥300 EW, matched to MSS population)")
-    # Planungsräume with fewer than 300 residents are left out, as in the MSS.
-    return out_b, out_p
+        out_p.append(row("Berlin", "Planungsraum", k, names[k], "2024-12", v["lb"], rdef, ew[k], "2024-12-31",
+                         "unter 300 Einwohner: Quote unsicher" if ew[k] < 300 else ""))
+    check("Berlin PLR (+ nicht zuordenbar)", [r["recipients"] for r in out_p] + [lor["99999999"]["lb"]], total["lb"], 0.001)
+    print(f"  Berlin PLR: {len(plr)} in Anlage 2, {len(out_p)} with residents")
+    return out_b, out_p + [out_b[-1]]
 
 
 # ---------------------------------------------------------------- Düsseldorf
@@ -258,6 +260,97 @@ def frankfurt():
     return out
 
 
+# ---------------------------------------------------------------- finest levels
+def koeln_stadtteile():
+    txt = (RAW / "koeln/stadtteilinformationen_2025.txt").read_text(encoding="utf-8")
+    def body(a, b):
+        s = [m.start() for m in re.finditer(re.escape(a), txt)]
+        e = [m.start() for m in re.finditer(re.escape(b), txt)]
+        return txt[s[1]:e[1]]
+    t1, t18 = body("Tabelle 1:", "Tabelle 2:"), body("Tabelle 18:", "Tabelle 19:")
+    pop, rec = {}, {}
+    for m in re.finditer(r"^(\d{3}) +(.+?) {2,}[\d,]+ +[\d,]+ +[\d.]+ +([\d.]+) +([\d.]+) +([\d.]+)\s*$", t1, re.M):
+        pop[m.group(1)] = (m.group(2).strip(), num(m.group(4)))
+    for line in t18.splitlines():
+        m = re.match(r"^(\d{3}) +(.+?) {2,}(.*)$", line)
+        if m:
+            rec[m.group(1)] = num(re.split(r" {2,}", m.group(3).strip())[1])  # Dez 2025
+    assert set(pop) == set(rec) and len(rec) == 86, (len(pop), len(rec))
+    rdef = "Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte)"
+    out = [row("Köln", "Stadtteil", k, pop[k][0].replace("Chorw eiler", "Chorweiler"), "2025-12", rec[k], rdef,
+               pop[k][1], "2025-12-31") for k in sorted(rec)]
+    check("Köln Stadtteile", [r["recipients"] for r in out], 104646, 0.01)
+    return out
+
+
+FFM_MERGE = {"050": "040", "060": "040", "326": "325", "328": "325", "329": "325", "484": "483", "533": "532", "592": "591"}
+
+
+def frankfurt_stadtbezirke():
+    def tables(path):
+        t = path.read_text(encoding="utf-8")
+        return [[[html.unescape(re.sub("<[^>]+>", "", c)).strip() for c in re.findall(r"<t[hd].*?</t[hd]>", tr, re.S)]
+                 for tr in re.findall(r"<tr.*?</tr>", tb, re.S)] for tb in re.findall(r"<table.*?</table>", t, re.S)]
+    n = lambda s: int(s.replace(".", ""))
+    big = [t for t in tables(RAW / "frankfurt/rlb_stadtbezirke_2024_2025.html") if len(t) > 50]
+    assert len(big) == 2  # tabs 2024, 2025
+    rec, st_of, total, st = {}, {}, None, None
+    for r in big[1][1:]:
+        if re.match(r"^\d\d - ", r[0]):
+            st, r = r[0], r[1:]
+        if "insgesamt" in r[0]:
+            total = n(r[1]); continue
+        code = r[0].split()[0]
+        rec[code], st_of[code] = n(r[1]), st
+    e = [t for t in tables(RAW / "frankfurt/einwohner_stadtbezirke_2000_2025.html") if len(t) > 50][0]
+    assert e[0][-1] == "2025"
+    pop, ptotal = {}, None
+    for r in e[2:]:
+        if r[0] == "Gesamt":
+            ptotal = n(r[-1]); continue
+        if re.match(r"^\d\d - ", r[0]):
+            r = r[1:]
+        code = FFM_MERGE.get(r[0], r[0])
+        pop[code] = pop.get(code, 0) + n(r[-1])
+    assert set(pop) == set(rec), set(pop) ^ set(rec)
+    rdef = "Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte"
+    merged = {}
+    for a, b in FFM_MERGE.items():
+        merged.setdefault(b, []).append(a)
+    out = [row("Frankfurt am Main", "Stadtbezirk", k, f"{st_of[k][5:]} {k}", "2025-12", rec[k], rdef, pop[k], "2025-12-31",
+               ("inkl. Stadtbezirke " + ", ".join(merged[k])) if k in merged else "") for k in sorted(rec)]
+    check("Frankfurt Stadtbezirke", [r["recipients"] for r in out], total, 0.01)
+    check("Frankfurt Stadtbezirke Bevölkerung", [r["population"] for r in out], ptotal, 0.0001)
+    out.append(row("Frankfurt am Main", "Stadt", "", "Frankfurt am Main", "2025-12", total, rdef, ptotal, "2025-12-31",
+                   "Stadtsumme enthält nicht zuordenbare Fälle"))
+    return out
+
+
+def duesseldorf_stadtteile():
+    rdef = "Personen in Bedarfsgemeinschaften nach SGB II"
+    out, city = [], None
+    for f in sorted((RAW / "duesseldorf/stadtteilprofile_txt").glob("*.txt")):
+        txt = f.read_text(encoding="utf-8")
+        assert "Stand: 31. Dezember 2025" in txt, f
+        def cols(label):
+            line = re.search(rf"^{label}  .*$", txt, re.M).group(0)
+            return [num(v) for v in re.split(r" {2,}", line.strip())[1:]]
+        pop, rec = cols("Bevölkerung"), cols("Personen in Bedarfsgemeinschaften nach SGB II")
+        assert len(pop) == 3 and len(rec) in (2, 3), (f, pop, rec)
+        m = re.match(r"(.+?)(\d{3})$", f.stem)
+        name = re.sub(r"(?<=[a-zäöü])(?=[A-ZÄÖÜ])", "-", m.group(1)).replace("Sued", "Süd")
+        r_st = rec[0] if len(rec) == 3 else None
+        out.append(row("Düsseldorf", "Stadtteil", m.group(2), name, "2025-12", r_st, rdef,
+                       pop[0], "2025-12-31", "" if r_st is not None else "Wert im Profil nicht ausgewiesen"))
+        c = (rec[-1], pop[-1])
+        assert city in (None, c), (f, c)
+        city = c
+    assert len(out) == 50
+    check("Düsseldorf Stadtteile", [r["recipients"] or 0 for r in out], city[0], 0.015)
+    check("Düsseldorf Stadtteile Bevölkerung", [r["population"] for r in out], city[1], 0.0001)
+    return out
+
+
 def write(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
@@ -275,7 +368,11 @@ def main():
     print("Düsseldorf"); dus = duesseldorf()
     print("Frankfurt");  ffm = frankfurt()
     write(HERE / "sgb2_stadtbezirke.csv", ber_b + hh_b + muc + koe + ffm + stg + dus)
-    write(HERE / "sgb2_kleinraeumig.csv", ber_p + hh_s + ffm)
+    print("Feinste Ebenen")
+    koe_s, ffm_s, dus_s = koeln_stadtteile(), frankfurt_stadtbezirke(), duesseldorf_stadtteile()
+    city = lambda rows: [r for r in rows if r["level"] == "Stadt"]
+    write(HERE / "sgb2_kleinraeumig.csv",
+          ber_p + hh_s + city(hh_b) + muc + koe_s + city(koe) + ffm_s + stg + dus_s + city(dus))
 
 
 if __name__ == "__main__":

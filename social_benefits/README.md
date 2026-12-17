@@ -4,7 +4,7 @@
 
 Файлы:
 - `sgb2_stadtbezirke.csv`: районы верхнего уровня, 138 строк. Для Франкфурта это 45 Stadtteile.
-- `sgb2_kleinraeumig.csv`: мелкие единицы: Берлин 536 Planungsräume, Гамбург 99 Stadtteile, Франкфурт 45 Stadtteile.
+- `sgb2_kleinraeumig.csv`: самая мелкая доступная единица по каждому городу, 945 строк (см. раздел «Самая мелкая парцелляция»).
 
 ## Сводка
 
@@ -32,10 +32,34 @@
 4. **Штутгарт.** Население взято на 30.11.2025, а не на 31.12.2025. Я вычислил его из месячного отчёта: население на 30.11.2026 минус изменение за год. Ошибка около 0,1%.
 5. **Франкфурт.** Здесь Stadtteile (45), а не административные Ortsbezirke (16), потому что по Ortsbezirke таблицы нет. Мелкие единицы дают более широкий разброс, поэтому мин./макс. нельзя сравнивать с другими городами. Flughafen включён в Sachsenhausen-Süd.
 6. **Незакреплённые случаи.** В каждом городе часть получателей не отнесена ни к одному району: 0,3–1,2% от итога, в Берлине 2,8%. Поэтому сумма по районам меньше итога по городу, а показатель по городу считается от городского итога.
-7. **Берлин, Planungsräume.** 6 PLR с населением меньше 300 человек исключены, как и в MSS. Население PLR взято из MSS 2025 на 31.12.2024. Показатель «Transferbezug» из MSS **не использовался**: в него не входят безработные получатели SGB II, плюс он включает SGB XII.
+7. **Берлин, Planungsräume.** В `sgb2_stadtbezirke.csv` не используются. В `sgb2_kleinraeumig.csv` даны все 540 PLR с жителями; 4 PLR с населением меньше 300 помечены «Quote unsicher». Население PLR взято из MSS 2025 на 31.12.2024. Показатель «Transferbezug» из MSS **не использовался**: в него не входят безработные получатели SGB II, плюс он включает SGB XII.
 8. **Дюссельдорф.** На портале открытых данных есть только 2016 год (`sources/duesseldorf/sozialraeume_sgb2_bg_2016.csv`, 179 Sozialräume). Свежие данные взяты из Stadtbezirksprofile 2025. Названия районов в профилях не указаны, только номера.
 
 Все суммы районов сходятся с итогом по городу с учётом незакреплённых случаев (вывод `build.py`).
+
+## Самая мелкая парцелляция (`sgb2_kleinraeumig.csv`)
+
+| Город | Единица | Кол-во | Период | Получатели | Сверка с итогом города |
+|---|---|---:|---|---|---|
+| Berlin | Planungsraum (LOR) | 540 | дек 2024 | LB | 451 624 / 451 637 |
+| Hamburg | Stadtteil | 99 | дек 2024 | Leistungsempfänger | 194 447 / 195 098 |
+| München | Stadtbezirk | 25 | 2024 | RLB | 72 269 / 72 532 |
+| Köln | Stadtteil | 86 | дек 2025 | LB | 103 796 / 104 646 |
+| Frankfurt | Stadtbezirk | 115 | дек 2025 | RLB + sonstige | 58 107 / 58 448 |
+| Stuttgart | Stadtbezirk | 23 | дек 2025 | Personen | 41 101 / 41 245 |
+| Düsseldorf | Stadtteil | 50 | дек 2025 | Personen in BG | 48 157 / 48 743 |
+
+Почему мельче нет:
+- **Hamburg:** Sozialmonitoring по Statistische Gebiete содержит только индексы (Statusindex), без числа получателей.
+- **München:** в SOZ-Monitoring по Planungsregionen есть только доля безработных SGB II, а не все получатели.
+- **Stuttgart:** по 152 Stadtteile данные есть только в Sozialdatenatlas 2016.
+- **Düsseldorf:** 179 Sozialräume есть только за 2016 (open data).
+
+Замечания:
+- **Frankfurt Stadtbezirke:** часть Stadtbezirke в таблице получателей объединена (сноски): 040+050+060, 325+326+328+329, 483+484, 532+533, 591+592. Население объединено так же. Имя = «Stadtteil код». Источники: Statistikportal, таблицы «Regelleistungsberechtigte in der Grundsicherung für Arbeitsuchende» и «Einwohnerinnen und Einwohner nach Geschlecht» на уровне Stadtbezirke (`sources/frankfurt/*stadtbezirke*.html`). Геометрии Stadtbezirke у меня нет.
+- **Düsseldorf Stadtteile:** из [Stadtteilprofile 2025](https://statistik.duesseldorf.de/sites/download/Stadtteilprofile/Altstadt011.pdf) (50 PDF, список в `sources/duesseldorf/stadtteilprofile_urls.txt`). Для Hafen (408 жителей) значение не опубликовано, показатель пустой.
+- **Köln Stadtteile:** тот же PDF, Tab. 18 и Tab. 1.
+- **Berlin:** Blankenburger Süden, Güterbahnhof Grunewald, Gartenfeld (до 61 жителя) и Schumacher-Quartier (294) — показатель ненадёжен.
 
 ## Источники
 
