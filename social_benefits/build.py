@@ -1,6 +1,6 @@
 """Build SGB II (Bürgergeld) recipients per 1,000 residents for the 7 largest German cities.
 
-Reads the source files in raw/ (see SOURCES.md) and writes:
+Reads the source files in sources/ (see SOURCES.md) and writes:
   sgb2_stadtbezirke.csv  - main districts of each city (Frankfurt: Stadtteile)
   sgb2_kleinraeumig.csv  - finer units where available (Berlin PLR, Hamburg Stadtteile, Frankfurt Stadtteile)
 Needs openpyxl and poppler's pdftotext.
@@ -15,7 +15,7 @@ from pathlib import Path
 import openpyxl
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "sources"
 
 FIELDS = ["city", "level", "code", "name", "ref_period", "recipients", "recipients_def",
           "population", "population_date", "per_1000", "note"]
