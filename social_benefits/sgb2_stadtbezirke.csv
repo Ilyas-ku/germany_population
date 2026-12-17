@@ -1,0 +1,139 @@
+city,level,code,name,ref_period,recipients,recipients_def,population,population_date,per_1000,note
+Berlin,Bezirk,01,Mitte,2024-12,58379,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),397004,2024-12-31,147.0,
+Berlin,Bezirk,02,Friedrichshain-Kreuzberg,2024-12,34937,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),292624,2024-12-31,119.4,
+Berlin,Bezirk,03,Pankow,2024-12,28706,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),427276,2024-12-31,67.2,
+Berlin,Bezirk,04,Charlottenburg-Wilmersdorf,2024-12,26341,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),343500,2024-12-31,76.7,
+Berlin,Bezirk,05,Spandau,2024-12,41095,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),259277,2024-12-31,158.5,
+Berlin,Bezirk,06,Steglitz-Zehlendorf,2024-12,16954,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),310044,2024-12-31,54.7,
+Berlin,Bezirk,07,Tempelhof-Schöneberg,2024-12,39509,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),356959,2024-12-31,110.7,
+Berlin,Bezirk,08,Neukölln,2024-12,54420,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),329488,2024-12-31,165.2,
+Berlin,Bezirk,09,Treptow-Köpenick,2024-12,26559,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),297236,2024-12-31,89.4,
+Berlin,Bezirk,10,Marzahn-Hellersdorf,2024-12,36901,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),294091,2024-12-31,125.5,
+Berlin,Bezirk,11,Lichtenberg,2024-12,37837,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),315548,2024-12-31,119.9,
+Berlin,Bezirk,12,Reinickendorf,2024-12,37340,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),274098,2024-12-31,136.2,
+Berlin,Stadt,,Berlin,2024-12,451637,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),3897145,2024-12-31,115.9,"Stadtsumme enthält 12,659 keinem Bezirk zuordenbare Fälle"
+Hamburg,Bezirk,,Hamburg-Mitte,2024-12,47754,Leistungsempfänger:innen nach SGB II,314797,2024-12-31,151.7,
+Hamburg,Bezirk,,Altona,2024-12,24247,Leistungsempfänger:innen nach SGB II,281136,2024-12-31,86.2,
+Hamburg,Bezirk,,Eimsbüttel,2024-12,17949,Leistungsempfänger:innen nach SGB II,277656,2024-12-31,64.6,
+Hamburg,Bezirk,,Hamburg-Nord,2024-12,24591,Leistungsempfänger:innen nach SGB II,331291,2024-12-31,74.2,
+Hamburg,Bezirk,,Wandsbek,2024-12,42556,Leistungsempfänger:innen nach SGB II,456412,2024-12-31,93.2,
+Hamburg,Bezirk,,Bergedorf,2024-12,14253,Leistungsempfänger:innen nach SGB II,134263,2024-12-31,106.2,
+Hamburg,Bezirk,,Harburg,2024-12,23097,Leistungsempfänger:innen nach SGB II,178341,2024-12-31,129.5,
+Hamburg,Stadt,,Hamburg,2024-12,195098,Leistungsempfänger:innen nach SGB II,1973896,2024-12-31,98.8,
+München,Stadtbezirk,01,Altstadt - Lehel,2024,429.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",20876,2024-12-31,20.6,
+München,Stadtbezirk,02,Ludwigsvorstadt - Isarvorstadt,2024,1575.3,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",50081,2024-12-31,31.5,
+München,Stadtbezirk,03,Maxvorstadt,2024,1492.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",52434,2024-12-31,28.5,
+München,Stadtbezirk,04,Schwabing - West,2024,1494.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",68610,2024-12-31,21.8,
+München,Stadtbezirk,05,Au - Haidhausen,2024,2031.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",63972,2024-12-31,31.8,
+München,Stadtbezirk,06,Sendling,2024,1966.0,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",41002,2024-12-31,47.9,
+München,Stadtbezirk,07,Sendling - Westpark,2024,2914.0,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",62240,2024-12-31,46.8,
+München,Stadtbezirk,08,Schwanthalerhöhe,2024,1113.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",28684,2024-12-31,38.8,"Bevölkerung im Datensatz unterdrückt ('X'), als Rest Stadt minus übrige Bezirke berechnet"
+München,Stadtbezirk,09,Neuhausen - Nymphenburg,2024,3737.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",101901,2024-12-31,36.7,
+München,Stadtbezirk,10,Moosach,2024,2958.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",56015,2024-12-31,52.8,
+München,Stadtbezirk,11,Milbertshofen - Am Hart,2024,4357.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",77281,2024-12-31,56.4,
+München,Stadtbezirk,12,Schwabing - Freimann,2024,2937.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",77092,2024-12-31,38.1,
+München,Stadtbezirk,13,Bogenhausen,2024,3942.3,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",95475,2024-12-31,41.3,
+München,Stadtbezirk,14,Berg am Laim,2024,3105.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",47367,2024-12-31,65.6,
+München,Stadtbezirk,15,Trudering - Riem,2024,4008.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",76280,2024-12-31,52.5,
+München,Stadtbezirk,16,Ramersdorf - Perlach,2024,7946.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",120776,2024-12-31,65.8,
+München,Stadtbezirk,17,Obergiesing - Fasangarten,2024,2289.0,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",54352,2024-12-31,42.1,
+München,Stadtbezirk,18,Untergiesing - Harlaching,2024,2058.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",54067,2024-12-31,38.1,
+München,Stadtbezirk,19,Thalkirchen - Obersendling - Forstenried - Fürstenried - Solln,2024,4515.0,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",103717,2024-12-31,43.5,
+München,Stadtbezirk,20,Hadern,2024,2056.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",51637,2024-12-31,39.8,
+München,Stadtbezirk,21,Pasing - Obermenzing,2024,3751.3,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",81804,2024-12-31,45.9,
+München,Stadtbezirk,22,Aubing - Lochhausen - Langwied,2024,3823.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",61011,2024-12-31,62.7,
+München,Stadtbezirk,23,Allach - Untermenzing,2024,1517.0,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",36230,2024-12-31,41.9,
+München,Stadtbezirk,24,Feldmoching - Hasenbergl,2024,3664.5,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",63756,2024-12-31,57.5,
+München,Stadtbezirk,25,Laim,2024,2580.8,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",57116,2024-12-31,45.2,
+München,Stadt,,München,2024,72532.3,"(Regel-)Leistungsberechtigte SGB II, erwerbsfähig + nicht erwerbsfähig",1603776,2024-12-31,45.2,
+Köln,Stadtbezirk,1,Innenstadt,2025-12,6193,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),126077,2025-12-31,49.1,
+Köln,Stadtbezirk,2,Rodenkirchen,2025-12,7222,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),112254,2025-12-31,64.3,
+Köln,Stadtbezirk,3,Lindenthal,2025-12,5027,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),152273,2025-12-31,33.0,
+Köln,Stadtbezirk,4,Ehrenfeld,2025-12,10455,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),111900,2025-12-31,93.4,
+Köln,Stadtbezirk,5,Nippes,2025-12,8986,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),117180,2025-12-31,76.7,
+Köln,Stadtbezirk,6,Chorweiler,2025-12,10708,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),83757,2025-12-31,127.8,
+Köln,Stadtbezirk,7,Porz,2025-12,13967,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),116762,2025-12-31,119.6,
+Köln,Stadtbezirk,8,Kalk,2025-12,19868,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),122440,2025-12-31,162.3,
+Köln,Stadtbezirk,9,Mülheim,2025-12,21370,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),149964,2025-12-31,142.5,
+Köln,Stadt,,Köln,2025-12,104646,Leistungsberechtigte SGB II (Regel- + sonstige Leistungsberechtigte),1092607,2025-12-31,95.8,Stadtsumme enthält ~850 keinem Bezirk zuordenbare Fälle
+Frankfurt am Main,Stadtteil,01,Altstadt,2025-12,229,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,4178,2025-12-31,54.8,
+Frankfurt am Main,Stadtteil,02,Innenstadt,2025-12,780,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,6869,2025-12-31,113.6,
+Frankfurt am Main,Stadtteil,03,Bahnhofsviertel,2025-12,412,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,3945,2025-12-31,104.4,
+Frankfurt am Main,Stadtteil,04,Westend-Süd,2025-12,323,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,19528,2025-12-31,16.5,
+Frankfurt am Main,Stadtteil,05,Westend-Nord,2025-12,459,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,10216,2025-12-31,44.9,
+Frankfurt am Main,Stadtteil,06,Nordend-West,2025-12,714,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,32311,2025-12-31,22.1,
+Frankfurt am Main,Stadtteil,07,Nordend-Ost,2025-12,882,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,22810,2025-12-31,38.7,
+Frankfurt am Main,Stadtteil,08,Ostend,2025-12,1559,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,31948,2025-12-31,48.8,
+Frankfurt am Main,Stadtteil,09,Bornheim,2025-12,1659,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,30859,2025-12-31,53.8,
+Frankfurt am Main,Stadtteil,10,Gutleutviertel,2025-12,710,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,7039,2025-12-31,100.9,
+Frankfurt am Main,Stadtteil,11,Gallus,2025-12,3611,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,45701,2025-12-31,79.0,
+Frankfurt am Main,Stadtteil,12,Bockenheim,2025-12,3151,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,47020,2025-12-31,67.0,
+Frankfurt am Main,Stadtteil,13,Sachsenhausen-Nord,2025-12,1747,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,32515,2025-12-31,53.7,
+Frankfurt am Main,Stadtteil,14,Sachsenhausen-Süd,2025-12,945,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,30278,2025-12-31,31.2,inkl. Flughafen
+Frankfurt am Main,Stadtteil,16,Oberrad,2025-12,1558,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,13759,2025-12-31,113.2,
+Frankfurt am Main,Stadtteil,17,Niederrad,2025-12,2465,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,31013,2025-12-31,79.5,
+Frankfurt am Main,Stadtteil,18,Schwanheim,2025-12,2083,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,20460,2025-12-31,101.8,
+Frankfurt am Main,Stadtteil,19,Griesheim,2025-12,2861,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,23242,2025-12-31,123.1,
+Frankfurt am Main,Stadtteil,20,Rödelheim,2025-12,1592,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,19939,2025-12-31,79.8,
+Frankfurt am Main,Stadtteil,21,Hausen,2025-12,455,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,7373,2025-12-31,61.7,
+Frankfurt am Main,Stadtteil,22,Praunheim,2025-12,1282,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,16541,2025-12-31,77.5,
+Frankfurt am Main,Stadtteil,24,Heddernheim,2025-12,1801,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,17440,2025-12-31,103.3,
+Frankfurt am Main,Stadtteil,25,Niederursel,2025-12,1639,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,17631,2025-12-31,93.0,
+Frankfurt am Main,Stadtteil,26,Ginnheim,2025-12,1307,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,17485,2025-12-31,74.7,
+Frankfurt am Main,Stadtteil,27,Dornbusch,2025-12,723,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,18849,2025-12-31,38.4,
+Frankfurt am Main,Stadtteil,28,Eschersheim,2025-12,909,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,15399,2025-12-31,59.0,
+Frankfurt am Main,Stadtteil,29,Eckenheim,2025-12,1415,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,14213,2025-12-31,99.6,
+Frankfurt am Main,Stadtteil,30,Preungesheim,2025-12,1162,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,15896,2025-12-31,73.1,
+Frankfurt am Main,Stadtteil,31,Bonames,2025-12,610,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,6286,2025-12-31,97.0,
+Frankfurt am Main,Stadtteil,32,Berkersheim,2025-12,478,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,3834,2025-12-31,124.7,
+Frankfurt am Main,Stadtteil,33,Riederwald,2025-12,581,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,4913,2025-12-31,118.3,
+Frankfurt am Main,Stadtteil,34,Seckbach,2025-12,983,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,10595,2025-12-31,92.8,
+Frankfurt am Main,Stadtteil,35,Fechenheim,2025-12,2452,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,17149,2025-12-31,143.0,
+Frankfurt am Main,Stadtteil,36,Höchst,2025-12,2140,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,16063,2025-12-31,133.2,
+Frankfurt am Main,Stadtteil,37,Nied,2025-12,2197,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,20172,2025-12-31,108.9,
+Frankfurt am Main,Stadtteil,38,Sindlingen,2025-12,874,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,8795,2025-12-31,99.4,
+Frankfurt am Main,Stadtteil,39,Zeilsheim,2025-12,1401,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,12764,2025-12-31,109.8,
+Frankfurt am Main,Stadtteil,40,Unterliederbach,2025-12,1622,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,17301,2025-12-31,93.8,
+Frankfurt am Main,Stadtteil,41,Sossenheim,2025-12,2323,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,16560,2025-12-31,140.3,
+Frankfurt am Main,Stadtteil,42,Nieder-Erlenbach,2025-12,174,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,4870,2025-12-31,35.7,
+Frankfurt am Main,Stadtteil,43,Kalbach-Riedberg,2025-12,753,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,23685,2025-12-31,31.8,
+Frankfurt am Main,Stadtteil,44,Harheim,2025-12,215,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,5305,2025-12-31,40.5,
+Frankfurt am Main,Stadtteil,45,Nieder-Eschbach,2025-12,1201,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,12269,2025-12-31,97.9,
+Frankfurt am Main,Stadtteil,46,Bergen-Enkheim,2025-12,926,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,18126,2025-12-31,51.1,
+Frankfurt am Main,Stadtteil,47,Frankfurter Berg,2025-12,744,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,8193,2025-12-31,90.8,
+Frankfurt am Main,Stadt,,Frankfurt am Main,2025-12,58448,Regelleistungsberechtigte SGB II inkl. sonstige Leistungsberechtigte,781337,2025-12-31,74.8,Stadtsumme enthält nicht zuordenbare Fälle
+Stuttgart,Stadtbezirk,,Mitte,2025-12,1619,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",23027,2025-11-30,70.3,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Nord,2025-12,2013,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",28084,2025-11-30,71.7,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Ost,2025-12,3718,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",47998,2025-11-30,77.5,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Süd,2025-12,2333,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",42937,2025-11-30,54.3,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,West,2025-12,1999,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",51778,2025-11-30,38.6,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Bad Cannstatt,2025-12,6423,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",69203,2025-11-30,92.8,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Birkach,2025-12,502,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",7374,2025-11-30,68.1,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Botnang,2025-12,693,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",12677,2025-11-30,54.7,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Degerloch,2025-12,636,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",16327,2025-11-30,39.0,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Feuerbach,2025-12,2463,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",31013,2025-11-30,79.4,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Hedelfingen,2025-12,856,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",9708,2025-11-30,88.2,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Möhringen,2025-12,1544,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",33223,2025-11-30,46.5,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Mühlhausen,2025-12,2211,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",26052,2025-11-30,84.9,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Münster,2025-12,491,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",6274,2025-11-30,78.3,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Obertürkheim,2025-12,734,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",8355,2025-11-30,87.9,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Plieningen,2025-12,805,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",14124,2025-11-30,57.0,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Sillenbuch,2025-12,1132,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",23515,2025-11-30,48.1,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Stammheim,2025-12,870,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",13231,2025-11-30,65.8,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Untertürkheim,2025-12,1368,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",16400,2025-11-30,83.4,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Vaihingen,2025-12,1784,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",45682,2025-11-30,39.1,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Wangen,2025-12,962,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",9124,2025-11-30,105.4,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Weilimdorf,2025-12,2303,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",31998,2025-11-30,72.0,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadtbezirk,,Zuffenhausen,2025-12,3642,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",38416,2025-11-30,94.8,Bevölkerung 30.11.2025 = Stand 30.11.2026 minus Veränderung seit 30.11.2025
+Stuttgart,Stadt,,Stuttgart,2025-12,41245,"Bürgergeld-Empfänger SGB II, Personen (erwerbsfähige + nicht erwerbsfähige + sonstige)",606520,2025-11-30,68.0,
+Düsseldorf,Stadtbezirk,1,Stadtbezirk 1,2025-12,4906,Personen in Bedarfsgemeinschaften nach SGB II,90570,2025-12-31,54.2,
+Düsseldorf,Stadtbezirk,2,Stadtbezirk 2,2025-12,4811,Personen in Bedarfsgemeinschaften nach SGB II,65993,2025-12-31,72.9,
+Düsseldorf,Stadtbezirk,3,Stadtbezirk 3,2025-12,9104,Personen in Bedarfsgemeinschaften nach SGB II,123550,2025-12-31,73.7,
+Düsseldorf,Stadtbezirk,4,Stadtbezirk 4,2025-12,1696,Personen in Bedarfsgemeinschaften nach SGB II,47272,2025-12-31,35.9,
+Düsseldorf,Stadtbezirk,5,Stadtbezirk 5,2025-12,979,Personen in Bedarfsgemeinschaften nach SGB II,34782,2025-12-31,28.1,
+Düsseldorf,Stadtbezirk,6,Stadtbezirk 6,2025-12,5657,Personen in Bedarfsgemeinschaften nach SGB II,69183,2025-12-31,81.8,
+Düsseldorf,Stadtbezirk,7,Stadtbezirk 7,2025-12,2403,Personen in Bedarfsgemeinschaften nach SGB II,47737,2025-12-31,50.3,
+Düsseldorf,Stadtbezirk,8,Stadtbezirk 8,2025-12,5723,Personen in Bedarfsgemeinschaften nach SGB II,61144,2025-12-31,93.6,
+Düsseldorf,Stadtbezirk,9,Stadtbezirk 9,2025-12,9134,Personen in Bedarfsgemeinschaften nach SGB II,94606,2025-12-31,96.5,
+Düsseldorf,Stadtbezirk,10,Stadtbezirk 10,2025-12,3744,Personen in Bedarfsgemeinschaften nach SGB II,24475,2025-12-31,153.0,
+Düsseldorf,Stadt,,Düsseldorf,2025-12,48743,Personen in Bedarfsgemeinschaften nach SGB II,659312,2025-12-31,73.9,Stadtsumme enthält keinem Bezirk zuordenbare Fälle
