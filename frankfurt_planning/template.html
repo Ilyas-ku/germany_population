@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#5d5753,#b3a9a3);--line:light-dark(#e6e1de,#33291f);--base:light-dark(#f4f1ef,#1d1714);--water:light-dark(#bcd7ef,#2a4560);
---sem:#ff4a1c;--bp:#6b4fd8;--build:light-dark(#111,#f3ece8);--gvp:#12896b;--db:#c7300c}
+--sem:#ff4a1c;--bp:#6b4fd8;--build:light-dark(#111,#f3ece8);--gvp:#12896b;--zone:#2a7de1;--db:#c7300c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -34,6 +34,8 @@ svg.drag{cursor:grabbing}
 .a.sem{fill:var(--sem);fill-opacity:.28;stroke:var(--sem);stroke-width:1.5}
 .a.bp{fill:var(--bp);fill-opacity:.45;stroke:var(--bp);stroke-width:1}
 .a:hover,.a.on{fill-opacity:.75;stroke:var(--ink);stroke-width:2}
+.z{fill:var(--zone);fill-opacity:.16;stroke:var(--zone);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.z:hover,.z.on{fill-opacity:.35}
 .t{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 .t.build{stroke:var(--build);stroke-width:4}
 .t.gvp{stroke:var(--gvp);stroke-width:4;stroke-dasharray:7 5}
@@ -63,6 +65,7 @@ svg.drag{cursor:grabbing}
 <div class="tabs" role="group" aria-label="Слои">
   <button data-l="sem" aria-pressed="true"><i style="background:var(--sem)"></i>Зоны развития (SEM)</button>
   <button data-l="bp" aria-pressed="true"><i style="background:var(--bp)"></i>Bebauungspläne в процедуре</button>
+  <button data-l="zone" aria-pressed="true"><i style="background:var(--zone);opacity:.5"></i>Зоны улучшения ОТ (500 м)</button>
   <button data-l="build" aria-pressed="true"><i style="background:var(--build)"></i>Рельсы: строятся</button>
   <button data-l="gvp" aria-pressed="true"><i style="background:repeating-linear-gradient(90deg,var(--gvp) 0 6px,transparent 6px 9px)"></i>Рельсы: предложения GVP 2035</button>
   <button data-l="db" aria-pressed="true"><i style="background:var(--db);border-radius:50%;width:10px"></i>Fernbahntunnel (DB)</button>
@@ -84,6 +87,7 @@ svg.drag{cursor:grabbing}
 <div class="notes">
   <p><b>Зоны развития (SEM).</b> Städtebauliche Entwicklungsmaßnahme — особый правовой режим для крупного нового района. «Frankfurt Nordwest – Stadtteil der Quartiere» действует с 03.02.2026; для зоны «Zwischen Huthpark, Hauptfriedhof und Günthersburgpark» идут предварительные исследования (решение 2011).</p>
   <p><b>Bebauungspläne.</b> Все планы со статусом «im Verfahren» и решением о составлении с {SINCE} года. Это не гарантия строительства: процедура может длиться годы или остановиться. Назначение (жильё, промышленность, зелень) в слое не указано, судить можно только по названию. Более старые «зависшие» процедуры (в основном садовые участки 1980–2000-х) не показаны.</p>
+  <p><b>Зоны улучшения ОТ.</b> Полоса 500 м (пешая доступность) вокруг каждого рельсового проекта; показываются для включённых слоёв рельсов. Так как линии схематичны, зоны тоже приблизительны. Тот же слой — в <code>frankfurt_oepnv_massnahmen.gpkg</code> (EPSG:25832, слои oepnv_linien, oepnv_punkte, oepnv_verbesserung_zonen).</p>
   <p><b>Рельсы.</b> Линии нарисованы схематично, прямыми отрезками между опорными точками, а не по реальной трассе. Предложения Gesamtverkehrsplan Schiene 2035 одобрены магистратом в декабре 2025; решение городского собрания по ним я не проверял. Дорожные проекты (например, Riederwaldtunnel, перекрытие A661) не нанесены.</p>
   <p><b>Источники.</b> Территории: planAS города, WFS <a href="https://planas.frankfurt.de/wfs/bebauungsplaene_geltungsbereiche?service=WFS&amp;request=GetCapabilities">bebauungsplaene_geltungsbereiche</a> и <a href="https://planas.frankfurt.de/wfs/entwicklungsmasznahmen?service=WFS&amp;request=GetCapabilities">entwicklungsmasznahmen</a> (лицензия dl-de/by-2-0). Подложка: WFS Stadtgebietsgliederung и SGK_Gewaesser. Рельсы: <a href="https://www.hessenschau.de/wirtschaft/neue-bruecke-und-groesseres-schienennetz-frankfurt-baut-s--und-u-bahnen-aus-v2,frankfurt-gesamtplan-schiene-2035-100.html">hessenschau, 19.01.2026</a>, DB, SBEV; ссылка у каждого проекта. Опорные точки: © участники OpenStreetMap (Nominatim).</p>
 </div>
@@ -104,7 +108,7 @@ const X=([x,y])=>((x-minX)*kx*K).toFixed(2)+','+((maxY-y)*K).toFixed(2);
 const poly=ps=>ps.map(p=>p.map(r=>'M'+r.map(X).join('L')+'Z').join('')).join('');
 const svg=document.getElementById('map'),vp=document.getElementById('vp'),tip=document.getElementById('tip'),box=document.getElementById('mapbox');
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-const on={sem:true,bp:true,build:true,gvp:true,db:true};
+const on={sem:true,bp:true,zone:true,build:true,gvp:true,db:true};
 let sel=null;
 const items=[...DATA.areas.map((a,i)=>({...a,t:'a',i})),...DATA.tr.map((t,i)=>({...t,t:'t',i,k:t.s}))];
 const key=o=>o.t+o.i;
@@ -120,6 +124,7 @@ function draw(){
   vp.innerHTML=`<g fill="var(--base)" stroke="var(--line)" stroke-width="1" style="vector-effect:non-scaling-stroke">${DATA.base.map(p=>`<path d="${poly(p)}" vector-effect="non-scaling-stroke"/>`).join('')}</g>`+
    `<path d="${poly(DATA.main)}" fill="var(--water)" stroke="none"/>`+
    `<path d="${poly(DATA.outline)}" fill="none" stroke="var(--mute)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`+
+   (on.zone?DATA.zones.filter(z=>on[DATA.tr[z.i].s]).map(z=>`<path class="z${sel==='t'+z.i?' on':''}" data-id="t${z.i}" d="${poly(z.c)}"/>`).join(''):'')+
    a.map(shapeOf).join('')+t.filter(o=>o.line).map(shapeOf).join('')+t.filter(o=>!o.line).map(shapeOf).join('');
   vp.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`);
 }

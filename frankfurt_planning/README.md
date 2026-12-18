@@ -10,6 +10,10 @@
   - DB: Fernbahntunnel (Genehmigungsplanung, ввод в 2040-е), только точка у Hbf;
   - 11 рекомендаций Gesamtverkehrsplan Schiene 2035 (магистрат, дек 2025) по статье hessenschau от 19.01.2026.
 
+**Слой ОТ: `frankfurt_oepnv_massnahmen.gpkg`** (EPSG:25832, пишется тем же `build.py`):
+- `oepnv_linien` (11) и `oepnv_punkte` (4) — проекты; поля: name, typ, status, status_ru, beschreibung, quelle, geometrie;
+- `oepnv_verbesserung_zonen` (15) — зоны 500 м вокруг каждого проекта, 52,6 км² в сумме (с перекрытиями). Геометрия проектов схематична, поэтому зоны приблизительны.
+
 Не сделано: стратегические документы (ISTEK 2030+, Baulandpotenziale Wohnen) на сайте Stadtplanungsamt недоступны (сайт на реконструкции); дорожные проекты и Hochhausentwicklungsplan не нанесены; площади посчитаны в приближённой проекции (точность ~1%).
 
 `sources/nominatim_points.json` — координаты опорных точек (© OpenStreetMap contributors, ODbL).
